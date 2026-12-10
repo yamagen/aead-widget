@@ -4,9 +4,51 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>AEAD Widget</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        max-width: 800px;
+        margin: 40px auto;
+        padding: 0 16px;
+        line-height: 1.6;
+      }
+      pre {
+        background: #eee;
+        padding: 12px;
+        overflow-x: auto;
+      }
+      section {
+        margin-bottom: 40px;
+      }
+    </style>
   </head>
   <body>
-    <h1>An Expression A Day</h1>
-    <p>AEAD Widget — Coming soon!</p>
+    <h1>AEAD Widget</h1>
+
+    <p>Embed a Japanese expression from An Expression A Day (AEAD) in your own website.</p>
+
+    <section>
+      <h2>Today's Expression</h2>
+
+      <script src="./aead.js"></script>
+
+      <p>Embed code:</p>
+
+      <pre><code>&lt;script src="https://yamagen.github.io/aead-widget/aead.js"&gt;&lt;/script&gt;</code></pre>
+    </section>
+
+    <section>
+      <h2>Random Expression</h2>
+
+      <script src="./aead.js" data-mode="random"></script>
+
+      <p>Embed code:</p>
+
+      <pre><code>&lt;script src="https://yamagen.github.io/aead-widget/aead.js" data-mode="random"&gt;&lt;/script&gt;</code></pre>
+    </section>
+
+    <footer>
+      <a href="https://github.com/yamagen/aead-widget">GitHub Repository</a>
+    </footer>
   </body>
 </html>
