@@ -144,7 +144,9 @@
 
       const reading = entry["expression-ja"].replace(/\(([^():]+):([^()]+)\)/g, "$2");
 
-      root.querySelector("a").href = AEAD_URL + "?q=" + encodeURIComponent(reading);
+      root.querySelector(".entry-link").href = AEAD_URL + "?entry=" + entry.number;
+
+      root.querySelector(".search-link").href = AEAD_URL + "?q=" + encodeURIComponent(reading);
 
       const button = root.querySelector("button");
 
