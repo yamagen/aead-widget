@@ -138,7 +138,9 @@
 
       root.querySelector(".en").textContent = entry["expression-en"] || "";
 
-      root.querySelector("a").href = AEAD_URL;
+      const expression = entry["expression-ja"].replace(/\(([^():]+):([^()]+)\)/g, "$2");
+
+      root.querySelector("a").href = AEAD_URL + "?q=" + encodeURIComponent(expression);
 
       const button = root.querySelector("button");
 
