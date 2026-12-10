@@ -152,9 +152,8 @@
 
       if ("speechSynthesis" in window) {
         button.addEventListener("click", () => {
-          const reading = entry["expression-ja"].replace(/\(([^():]+):([^()]+)\)/g, "$2");
+          const speech = new SpeechSynthesisUtterance(entry["roman-ja"]);
 
-          const speech = new SpeechSynthesisUtterance(reading);
           speech.lang = "ja-JP";
 
           speechSynthesis.cancel();
