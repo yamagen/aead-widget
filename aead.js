@@ -67,9 +67,13 @@
       <div class="roman"></div>
       <div class="en"></div>
       <div class="footer">
-        <a target="_blank" rel="noopener">AEAD</a>
+        <span>
+          <a class="entry-link" target="_blank" rel="noopener">[AEAD]</a>
+          <a class="search-link" target="_blank" rel="noopener">[AEAD-Search]</a>
+        </span>
         <button aria-label="Play Japanese audio">🔊</button>
       </div>
+
     </div>
   `;
 
