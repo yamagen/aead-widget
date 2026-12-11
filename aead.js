@@ -35,6 +35,7 @@
   }
   rt {
     font-size: 0.55em;
+    transform: translateY(-2px);
   }
   .roman {
     font-size: 0.95em;
