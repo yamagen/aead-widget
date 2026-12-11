@@ -30,12 +30,13 @@
     color: #666;
   }
   .ja {
-    font-size: 1.0em;
+    font-size: 1.1em;
     margin: 16px 0 6px;
   }
-  rt {
-    font-size: 0.55em;
-    transform: translateY(-3px);
+rt {
+  font-size: 0.55em;
+  position: relative;
+  top: -3px;
   }
   .roman {
     font-size: 0.95em;
