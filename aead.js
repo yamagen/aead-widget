@@ -14,53 +14,53 @@
   const root = host.attachShadow({ mode: "open" });
 
   root.innerHTML = `
-    <style>
-      .card {
-        box-sizing: border-box;
-        font-family: sans-serif;
-        border: 1px solid #ccc;
-        border-radius: 8px;
-        padding: 16px;
-        max-width: 420px;
-        background: #fff;
-        color: #222;
-      }
-      .header {
-        font-size: 12px;
-        color: #666;
-      }
-      .ja {
-        font-size: 24px;
-        margin: 16px 0 6px;
-      }
-      rt {
-        font-size: 11px;
-      }
-      .roman {
-        font-size: 14px;
-        color: #666;
-      }
-      .en {
-        font-size: 17px;
-        margin: 12px 0;
-      }
-      .footer {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-top: 16px;
-        font-size: 12px;
-      }
-      button {
-        cursor: pointer;
-        font-size: 18px;
-        background: none;
-        border: 0;
-      }
-      a {
-        color: #555;
-      }
-    </style>
+<style>
+  .card {
+    box-sizing: border-box;
+    font-family: sans-serif;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 16px;
+    max-width: 420px;
+    background: #fff;
+    color: #222;
+  }
+  .header {
+    font-size: 0.85em;
+    color: #666;
+  }
+  .ja {
+    font-size: 1.2em;
+    margin: 16px 0 6px;
+  }
+  rt {
+    font-size: 0.55em;
+  }
+  .roman {
+    font-size: 0.95em;
+    color: #666;
+  }
+  .en {
+    font-size: 1em;
+    margin: 12px 0;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 16px;
+    font-size: 0.85em;
+  }
+  button {
+    cursor: pointer;
+    font-size: 1.2em;
+    background: none;
+    border: 0;
+  }
+  a {
+    color: #555;
+  }
+</style>
     <div class="card">
       <div class="header"></div>
       <div class="ja" lang="ja"></div>
