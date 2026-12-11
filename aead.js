@@ -33,10 +33,10 @@
     font-size: 1.1em;
     margin: 16px 0 6px;
   }
-rt {
-  font-size: 0.55em;
-  position: relative;
-  top: -3px;
+  rt {
+    font-size: 0.55em;
+    position: relative;
+    top: -1px;
   }
   .roman {
     font-size: 0.95em;
