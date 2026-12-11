@@ -21,7 +21,7 @@
     border: 1px solid #ccc;
     border-radius: 8px;
     padding: 16px;
-    max-width: 420px;
+    max-width: 480px;
     background: #fff;
     color: #222;
   }
@@ -30,7 +30,7 @@
     color: #666;
   }
   .ja {
-    font-size: 1.2em;
+    font-size: 1.0em;
     margin: 16px 0 6px;
   }
   rt {
