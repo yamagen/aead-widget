@@ -1,5 +1,7 @@
 # AEAD Widget
 
+Last change: 2026/12/14-13:18:03.
+
 An embeddable widget for An Expression A Day (AEAD).
 
 Display a Japanese expression on your own website by adding a single line of HTML.
