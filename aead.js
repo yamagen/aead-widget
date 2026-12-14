@@ -151,19 +151,64 @@
       root.querySelector(".search-link").href = AEAD_URL + "?q=" + encodeURIComponent(reading);
 
       const button = root.querySelector("button");
+      const number = String(entry.number).padStart(4, "0");
+      const audio = new Audio();
 
-      if ("speechSynthesis" in window) {
-        button.addEventListener("click", () => {
-          const speech = new SpeechSynthesisUtterance(entry["roman-ja"]);
+      const hasTTS = "speechSynthesis" in window;
+      let mp3Ready = false;
+      let japaneseVoice = null;
 
-          speech.lang = "ja-JP";
-
-          speechSynthesis.cancel();
-          speechSynthesis.speak(speech);
-        });
-      } else {
-        button.hidden = true;
+      function updateButton() {
+        button.hidden = !(mp3Ready || japaneseVoice);
       }
+
+      function updateVoice() {
+        japaneseVoice = hasTTS ? speechSynthesis.getVoices().find((v) => /^ja(-|$)/i.test(v.lang)) || null : null;
+
+        updateButton();
+      }
+
+      button.hidden = true;
+
+      if (hasTTS) {
+        speechSynthesis.addEventListener("voiceschanged", updateVoice);
+        updateVoice();
+      }
+
+      audio.addEventListener("canplay", () => {
+        mp3Ready = true;
+        updateButton();
+      });
+
+      audio.addEventListener("error", () => {
+        mp3Ready = false;
+        updateButton();
+      });
+
+      audio.preload = "auto";
+      audio.src = new URL(`mp3/${number}.mp3`, script.src).href;
+
+      button.addEventListener("click", async () => {
+        if (hasTTS) speechSynthesis.cancel();
+
+        if (mp3Ready) {
+          try {
+            audio.currentTime = 0;
+            await audio.play();
+            return;
+          } catch {
+            mp3Ready = false;
+            updateButton();
+          }
+        }
+
+        if (japaneseVoice) {
+          const speech = new SpeechSynthesisUtterance(entry["roman-ja"]);
+          speech.lang = "ja-JP";
+          speech.voice = japaneseVoice;
+          speechSynthesis.speak(speech);
+        }
+      });
     } catch (error) {
       root.querySelector(".card").textContent = "AEAD: " + error.message;
     }
