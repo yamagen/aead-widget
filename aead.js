@@ -262,7 +262,7 @@
   }
 
   function renderText(target, text) {
-    text = (text || "").replace(/\s+([A-Z])(?=「|:)/g, "\n$1");
+    text = (text || "").replace(/(?:\s+|(?<=」))([A-Z])(?=「|:)/g, "\n$1");
     const pattern = /\(([^():]+):([^()]+)\)|\*([^*]+)\*/g;
 
     let pos = 0;
