@@ -9,6 +9,8 @@
   const AEAD_URL = "https://aead-search.onrender.com/";
 
   const base = new URL(".", script.src);
+  const jlpt = Number(script.dataset.jlpt || 0);
+  const kanjiURL = new URL("kanji-jlpt.json", base);
   const converterURL = new URL("js/rom2hil.js", base);
   let quizMode = "browse";
   function loadConverter() {
@@ -204,6 +206,26 @@
     })
       .format(new Date())
       .replaceAll("/", ".");
+  }
+
+  async function filterJLPT(data) {
+    if (jlpt === 0) {
+      return data;
+    }
+
+    const response = await fetch(kanjiURL);
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    const kanji = await response.json();
+
+    return data.filter((entry) => {
+      const chars = Array.from(entry["expression-ja"].replace(/\(([^():]+):([^()]+)\)/g, "$1")).filter((c) => /\p{Script=Han}/u.test(c));
+
+      return chars.every((c) => kanji[c] >= jlpt);
+    });
   }
 
   function selectEntry(data) {
@@ -532,7 +554,7 @@
       }
 
       const data = await response.json();
-      const entry = selectEntry(data);
+      const entry = selectEntry(await filterJLPT(data));
 
       if (!entry) {
         throw new Error("No expression found");
