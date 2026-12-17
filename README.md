@@ -1,6 +1,6 @@
 # AEAD Widget
 
-Last change: 2026/12/14-13:18:03.
+Last change: 2026/12/17.
 
 An embeddable widget for An Expression A Day (AEAD).
 
@@ -29,6 +29,27 @@ Displays today's Japanese expression based on Japan Standard Time (JST).
 Displays a randomly selected Japanese expression each time the page is loaded.
 
 You can also use both widgets on the same webpage.
+
+## JLPT Kanji Level Filtering
+
+You can restrict the range of expressions by specifying a JLPT kanji level using the `data-jlpt` attribute.
+
+```html
+<script src="https://yamagen.github.io/aead-widget/aead.js" data-mode="random" data-jlpt="3"></script>
+```
+
+- `data-jlpt="5"`: N5 kanji only
+- `data-jlpt="4"`: N5–N4 kanji
+- `data-jlpt="3"`: N5–N3 kanji
+- `data-jlpt="2"`: N5–N2 kanji
+- `data-jlpt="1"`: N5–N1 kanji
+- No `data-jlpt` attribute: all expressions
+
+The filter applies only to the kanji in the target expression, not to the entire conversation or explanatory notes. Expressions containing no kanji are always included. If any kanji in the target expression is outside the specified range or is not listed in the kanji data, the expression is excluded.
+
+For example, expressions such as 「はいはい」 and 「あっ、いけない！」 remain eligible at every level.
+
+JLPT kanji levels are approximate and are not official JLPT classifications. This filter restricts written kanji, not the difficulty of spoken expressions.
 
 ## Features
 
