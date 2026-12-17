@@ -222,6 +222,8 @@
     const kanji = await response.json();
 
     return data.filter((entry) => {
+      if (typeof entry?.["expression-ja"] !== "string" || !entry["expression-ja"].trim()) return false;
+
       const chars = Array.from(entry["expression-ja"].replace(/\(([^():]+):([^()]+)\)/g, "$1")).filter((c) => /\p{Script=Han}/u.test(c));
 
       return chars.every((c) => kanji[c] >= jlpt);
