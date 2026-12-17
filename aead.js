@@ -8,6 +8,29 @@
 
   const AEAD_URL = "https://aead-search.onrender.com/";
 
+  const base = new URL(".", script.src);
+  const converterURL = new URL("js/rom2hil.js", base);
+  let quizMode = "browse";
+  function loadConverter() {
+    if (typeof window.roman2hiragana === "function") {
+      return Promise.resolve();
+    }
+
+    if (!window.__aqadConverterPromise) {
+      window.__aqadConverterPromise = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+
+        s.src = converterURL.href;
+        s.onload = resolve;
+        s.onerror = reject;
+
+        document.head.append(s);
+      });
+    }
+
+    return window.__aqadConverterPromise;
+  }
+
   const host = document.createElement("div");
   script.after(host);
 
@@ -62,18 +85,106 @@
   a {
     color: #555;
   }
+.modes {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.modes button {
+  font-size: 0.85em;
+  padding: 4px 12px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.quiz {
+  margin-top: 16px;
+}
+
+.quiz-input {
+  font-family: monospace;
+  font-size: 1.5em;
+  letter-spacing: 0;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 4px 8px;
+  border: 0;
+  border-bottom: 1px solid #aaa;
+  background: transparent;
+  color: inherit;
+}
+
+.quiz-input::placeholder {
+  font-size: 0.8em;
+}
+
+.feedback {
+  font-family: monospace;
+  font-size: 1.5em;
+  letter-spacing: 0;
+  margin-top: 0;
+  padding: 0 8px;
+}
+
+.feedback span:not(.ok) {
+  display: inline-block;
+  width: 1em;
+  text-align: center;
+}
+
+.fbgreen {
+  color: #287d45;
+}
+
+.fbblue {
+  color: #35669a;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choice-item {
+  font-size: 1.0em;
+  padding: 6px 16px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+  color: inherit;
+}
+
+.choice-item:disabled {
+  cursor: default;
+}
+
+.ok {
+  color: #287d45;
+  font-weight: bold;
+}
+
+
+.dialogue-ja {font-size:1.2em;line-height:2;margin-top:12px;white-space:pre-line}
+.dialogue-roman,.dialogue-en {white-space:pre-line}
+.spot {text-decoration:underline;text-underline-offset:4px}
+.notes {border-top:1px solid #ddd;margin-top:16px;padding-top:12px;font-size:.95em}
+[hidden] {display:none!important}
 </style>
     <div class="card">
       <div class="header"></div>
       <div class="ja" lang="ja"></div>
       <div class="roman"></div>
       <div class="en"></div>
+      <div class="modes" hidden><button class="browse-button">Browse</button><button class="type-button">Type</button><button class="choice-button">Choice</button></div>
+      <div class="dialogue-ja"></div><div class="dialogue-roman roman"></div><div class="dialogue-en en"></div><div class="quiz"></div><div class="feedback" aria-live="polite"></div><div class="notes" hidden></div>
       <div class="footer">
         <span>
           <a class="entry-link" target="_blank" rel="noopener">[AEAD]</a>
           <a class="search-link" target="_blank" rel="noopener">[AEAD-Search]</a>
         </span>
-        <button aria-label="Play Japanese audio">🔊</button>
+        <button class="conversation-speaker" aria-label="Play conversation" hidden>🔊</button>
+        <button class="heading-speaker" aria-label="Play Japanese audio">🔊</button>
       </div>
 
     </div>
@@ -121,6 +232,292 @@
     element.append(text.slice(offset));
   }
 
+  function renderText(target, text) {
+    text = (text || "").replace(/\s+([A-Z])(?=「|:)/g, "\n$1");
+    const pattern = /\(([^():]+):([^()]+)\)|\*([^*]+)\*/g;
+
+    let pos = 0;
+
+    target.replaceChildren();
+
+    for (const match of text.matchAll(pattern)) {
+      target.append(document.createTextNode(text.slice(pos, match.index)));
+
+      if (match[1] !== undefined) {
+        const ruby = document.createElement("ruby");
+        const rt = document.createElement("rt");
+
+        ruby.append(document.createTextNode(match[1]));
+        rt.textContent = match[2];
+        ruby.append(rt);
+
+        target.append(ruby);
+      } else {
+        const span = document.createElement("span");
+
+        span.className = "spot";
+        span.textContent = match[3];
+
+        target.append(span);
+      }
+
+      pos = match.index + match[0].length;
+    }
+
+    target.append(document.createTextNode(text.slice(pos)));
+  }
+
+  function checkStrings(user, answer, target) {
+    const u = Array.from(user);
+    const a = Array.from(answer);
+    const len = Math.max(u.length, a.length);
+    const correct = user === answer;
+
+    target.replaceChildren();
+
+    for (let i = 0; i < len; i++) {
+      const span = document.createElement("span");
+
+      if (u[i] !== undefined && u[i] === a[i]) {
+        span.className = "fbred";
+        span.textContent = "○";
+      } else if (u[i] !== undefined && a.includes(u[i])) {
+        span.className = "fbgreen";
+        span.textContent = "△";
+      } else {
+        span.className = "fbblue";
+        span.textContent = "×";
+      }
+
+      target.append(span);
+    }
+
+    if (correct) {
+      const span = document.createElement("span");
+
+      span.className = "ok";
+      span.textContent = " OK!";
+      target.append(span);
+    }
+
+    return correct;
+  }
+
+  async function renderType(entry) {
+    await loadConverter();
+    if (quizMode !== "type") return;
+
+    const ja = root.querySelector(".dialogue-ja");
+    const roman = root.querySelector(".dialogue-roman");
+    const notes = root.querySelector(".notes");
+    const feedback = root.querySelector(".feedback");
+
+    renderText(ja, entry["example-ja"]);
+
+    roman.hidden = true;
+    notes.hidden = true;
+    feedback.replaceChildren();
+
+    const spot = ja.querySelector(".spot");
+
+    if (!spot) {
+      feedback.textContent = "No quiz spot found.";
+      return;
+    }
+
+    const input = document.createElement("input");
+
+    input.type = "text";
+    input.inputMode = "latin";
+    input.lang = "en";
+    input.style.imeMode = "disabled";
+    input.className = "quiz-input";
+    input.autocomplete = "off";
+    input.autocapitalize = "off";
+    input.spellcheck = false;
+    input.placeholder = "Type in romaji and press Enter";
+
+    spot.textContent = "＿＿＿＿";
+    const hint = document.createElement("div");
+
+    hint.textContent = "Please turn off your Japanese IME.";
+    hint.style.fontSize = "0.85rem";
+    hint.style.color = "#666";
+
+    root.querySelector(".quiz").replaceChildren(hint, input);
+
+    input.addEventListener("input", () => {
+      input.value = window.roman2hiragana(input.value, "H");
+      feedback.replaceChildren();
+    });
+
+    input.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" || event.isComposing) {
+        return;
+      }
+
+      event.preventDefault();
+
+      input.value = window.roman2hiragana(input.value, "H").replace(/n$/, "ん");
+
+      const correct = checkStrings(input.value, entry.quizKana, feedback);
+
+      if (correct) {
+        input.readOnly = true;
+
+        renderText(ja, entry["example-ja"]);
+
+        roman.hidden = false;
+        notes.hidden = false;
+      }
+    });
+
+    input.focus();
+  }
+
+  function shuffle(array) {
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+  }
+
+  function renderChoice(entry) {
+    const ja = root.querySelector(".dialogue-ja");
+    const roman = root.querySelector(".dialogue-roman");
+    const notes = root.querySelector(".notes");
+    const quiz = root.querySelector(".quiz");
+    const feedback = root.querySelector(".feedback");
+
+    renderText(ja, entry["example-ja"]);
+
+    roman.hidden = true;
+    notes.hidden = true;
+
+    quiz.replaceChildren();
+    feedback.replaceChildren();
+
+    const spot = ja.querySelector(".spot");
+
+    if (!spot) {
+      feedback.textContent = "No quiz spot found.";
+      return;
+    }
+
+    spot.textContent = "＿＿＿＿";
+
+    const answer = entry.quizAnswer;
+
+    const choices = shuffle([...new Set([answer, ...entry["distractors"]])]);
+
+    const container = document.createElement("div");
+
+    container.className = "choices";
+
+    for (const word of choices) {
+      const button = document.createElement("button");
+
+      button.className = "choice-item";
+      button.textContent = word;
+
+      button.addEventListener("click", () => {
+        feedback.replaceChildren();
+
+        const span = document.createElement("span");
+
+        if (word === answer) {
+          span.className = "ok";
+          span.textContent = "○ OK!";
+
+          renderText(ja, entry["example-ja"]);
+
+          roman.hidden = false;
+          notes.hidden = false;
+
+          for (const b of container.querySelectorAll("button")) {
+            b.disabled = true;
+          }
+        } else {
+          span.className = "fbblue";
+          span.textContent = "×";
+        }
+
+        feedback.append(span);
+      });
+
+      container.append(button);
+    }
+
+    quiz.append(container);
+  }
+
+
+  function setupQuiz(entry, number) {
+    if (!entry["example-ja"]) return;
+    const ja = root.querySelector(".dialogue-ja");
+    const roman = root.querySelector(".dialogue-roman");
+    const notes = root.querySelector(".notes");
+    const modes = root.querySelector(".modes");
+    const type = root.querySelector(".type-button");
+    const choice = root.querySelector(".choice-button");
+    const heading = [".ja", ".card > .roman", ".card > .en"].map(sel => root.querySelector(sel));
+    const jp = [...entry["example-ja"].matchAll(/\*([^*]+)\*/g)];
+    const ro = [...(entry["example-roman"] || "").matchAll(/\*([^*]+)\*/g)];
+    entry.quizAnswer = jp.length === 1 ? jp[0][1].replace(/\(([^():]+):([^()]+)\)/g, "$1") : "";
+    const browse = () => {
+      quizMode = "browse";
+      heading.forEach(el => el.hidden = false);
+      renderText(ja, entry["example-ja"]);
+      roman.hidden = false;
+      notes.hidden = !entry["notes-en"];
+      root.querySelector(".quiz").replaceChildren();
+      root.querySelector(".feedback").replaceChildren();
+    };
+    const start = mode => {
+      quizMode = mode;
+      heading.forEach(el => el.hidden = true);
+      root.querySelector(".quiz").replaceChildren();
+      root.querySelector(".feedback").replaceChildren();
+    };
+    renderText(roman, entry["example-roman"]);
+    root.querySelector(".dialogue-en").textContent = (entry["example-en"] || "").replace(/\s+([A-Z])(?=:)/g, "\n$1");
+    notes.textContent = entry["notes-en"] || "";
+    browse();
+    type.hidden = true;
+    choice.hidden = !entry.quizAnswer || !Array.isArray(entry.distractors) || !entry.distractors.length;
+    modes.hidden = choice.hidden && !(entry.quizAnswer && ro.length === 1);
+    if (entry.quizAnswer && ro.length === 1) {
+      loadConverter().then(() => {
+        entry.quizKana = window.roman2hiragana(ro[0][1].toLowerCase().replace(/\s+/g, ""), "H").replace(/n$/, "ん");
+        type.hidden = !entry.quizKana;
+      }).catch(console.error);
+    }
+    root.querySelector(".browse-button").addEventListener("click", browse);
+    type.addEventListener("click", () => {
+      start("type");
+      renderType(entry).catch(console.error);
+    });
+    choice.addEventListener("click", () => {
+      start("choice");
+      renderChoice(entry);
+    });
+    const speaker = root.querySelector(".conversation-speaker");
+    const audio = new Audio();
+    audio.addEventListener("canplay", () => speaker.hidden = false);
+    audio.addEventListener("error", () => speaker.hidden = true);
+    audio.preload = "auto";
+    audio.src = new URL("mp3/" + number + "c.mp3", base).href;
+    speaker.addEventListener("click", () => {
+      audio.currentTime = 0;
+      audio.play().catch(console.error);
+    });
+  }
+
   async function init() {
     try {
       const response = await fetch(DATA_URL);
@@ -150,8 +547,9 @@
 
       root.querySelector(".search-link").href = AEAD_URL + "?q=" + encodeURIComponent(reading);
 
-      const button = root.querySelector("button");
+      const button = root.querySelector(".heading-speaker");
       const number = String(entry.number).padStart(4, "0");
+      setupQuiz(entry, number);
       const audio = new Audio();
 
       const hasTTS = "speechSynthesis" in window;
