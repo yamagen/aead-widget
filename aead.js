@@ -170,21 +170,26 @@
 .spot {text-decoration:underline;text-underline-offset:4px}
 .notes {border-top:1px solid #ddd;margin-top:16px;padding-top:12px;font-size:.95em}
 [hidden] {display:none!important}
+.heading-line { margin: 16px 0 6px; }
+.heading-line .ja { margin: 0; }
+.dialogue-line { margin-top: 12px; }
+.dialogue-line .dialogue-ja { margin: 0; }
+.heading-speaker, .conversation-speaker { display: inline-block; vertical-align: baseline; white-space: nowrap; }
 </style>
     <div class="card">
       <div class="header"></div>
-      <div class="ja" lang="ja"></div>
+      <div class="heading-line"><span class="ja" lang="ja"></span> <button class="heading-speaker" aria-label="Play Japanese audio">🔊</button></div>
       <div class="roman"></div>
       <div class="en"></div>
       <div class="modes" hidden><button class="browse-button">Browse</button><button class="type-button">Type</button><button class="choice-button">Choice</button></div>
-      <div class="dialogue-ja"></div><div class="dialogue-roman roman"></div><div class="dialogue-en en"></div><div class="quiz"></div><div class="feedback" aria-live="polite"></div><div class="notes" hidden></div>
+      <div class="dialogue-line"><span class="dialogue-ja"></span> <button class="conversation-speaker" aria-label="Play conversation" hidden>🔊</button></div><div class="dialogue-roman roman"></div><div class="dialogue-en en"></div><div class="quiz"></div><div class="feedback" aria-live="polite"></div><div class="notes" hidden></div>
       <div class="footer">
         <span>
           <a class="entry-link" target="_blank" rel="noopener">[AEAD]</a>
           <a class="search-link" target="_blank" rel="noopener">[AEAD-Search]</a>
         </span>
-        <button class="conversation-speaker" aria-label="Play conversation" hidden>🔊</button>
-        <button class="heading-speaker" aria-label="Play Japanese audio">🔊</button>
+        
+        
       </div>
 
     </div>
@@ -465,7 +470,7 @@
     const modes = root.querySelector(".modes");
     const type = root.querySelector(".type-button");
     const choice = root.querySelector(".choice-button");
-    const heading = [".ja", ".card > .roman", ".card > .en"].map(sel => root.querySelector(sel));
+    const heading = [".heading-line", ".card > .roman", ".card > .en"].map(sel => root.querySelector(sel));
     const jp = [...entry["example-ja"].matchAll(/\*([^*]+)\*/g)];
     const ro = [...(entry["example-roman"] || "").matchAll(/\*([^*]+)\*/g)];
     entry.quizAnswer = jp.length === 1 ? jp[0][1].replace(/\(([^():]+):([^()]+)\)/g, "$1") : "";
