@@ -285,7 +285,7 @@
         const span = document.createElement("span");
 
         span.className = "spot";
-        span.textContent = match[3];
+        renderText(span, match[3]);
 
         target.append(span);
       }
@@ -452,7 +452,7 @@
       const button = document.createElement("button");
 
       button.className = "choice-item";
-      button.textContent = word;
+      renderText(button, word);
 
       button.addEventListener("click", () => {
         feedback.replaceChildren();
@@ -485,7 +485,6 @@
     quiz.append(container);
   }
 
-
   function setupQuiz(entry, number) {
     if (!entry["example-ja"]) return;
     const ja = root.querySelector(".dialogue-ja");
@@ -494,22 +493,22 @@
     const modes = root.querySelector(".modes");
     const type = root.querySelector(".type-button");
     const choice = root.querySelector(".choice-button");
-    const heading = [".heading-line", ".card > .roman", ".card > .en"].map(sel => root.querySelector(sel));
+    const heading = [".heading-line", ".card > .roman", ".card > .en"].map((sel) => root.querySelector(sel));
     const jp = [...entry["example-ja"].matchAll(/\*([^*]+)\*/g)];
     const ro = [...(entry["example-roman"] || "").matchAll(/\*([^*]+)\*/g)];
-    entry.quizAnswer = jp.length === 1 ? jp[0][1].replace(/\(([^():]+):([^()]+)\)/g, "$1") : "";
+    entry.quizAnswer = jp.length === 1 ? jp[0][1] : "";
     const browse = () => {
       quizMode = "browse";
-      heading.forEach(el => el.hidden = false);
+      heading.forEach((el) => (el.hidden = false));
       renderText(ja, entry["example-ja"]);
       roman.hidden = false;
       notes.hidden = !entry["notes-en"];
       root.querySelector(".quiz").replaceChildren();
       root.querySelector(".feedback").replaceChildren();
     };
-    const start = mode => {
+    const start = (mode) => {
       quizMode = mode;
-      heading.forEach(el => el.hidden = true);
+      heading.forEach((el) => (el.hidden = true));
       root.querySelector(".quiz").replaceChildren();
       root.querySelector(".feedback").replaceChildren();
     };
@@ -521,10 +520,12 @@
     choice.hidden = !entry.quizAnswer || !Array.isArray(entry.distractors) || !entry.distractors.length;
     modes.hidden = choice.hidden && !(entry.quizAnswer && ro.length === 1);
     if (entry.quizAnswer && ro.length === 1) {
-      loadConverter().then(() => {
-        entry.quizKana = window.roman2hiragana(ro[0][1].toLowerCase().replace(/\s+/g, ""), "H").replace(/n$/, "ん");
-        type.hidden = !entry.quizKana;
-      }).catch(console.error);
+      loadConverter()
+        .then(() => {
+          entry.quizKana = entry["kana-ja"] || window.roman2hiragana(ro[0][1].toLowerCase().replace(/\s+/g, ""), "H").replace(/n$/, "ん");
+          type.hidden = !entry.quizKana;
+        })
+        .catch(console.error);
     }
     root.querySelector(".browse-button").addEventListener("click", browse);
     type.addEventListener("click", () => {
@@ -537,8 +538,8 @@
     });
     const speaker = root.querySelector(".conversation-speaker");
     const audio = new Audio();
-    audio.addEventListener("canplay", () => speaker.hidden = false);
-    audio.addEventListener("error", () => speaker.hidden = true);
+    audio.addEventListener("canplay", () => (speaker.hidden = false));
+    audio.addEventListener("error", () => (speaker.hidden = true));
     audio.preload = "auto";
     audio.src = new URL("mp3/" + number + "c.mp3", base).href;
     speaker.addEventListener("click", () => {
