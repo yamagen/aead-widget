@@ -4,7 +4,7 @@
   const script = document.currentScript;
   const mode = script.dataset.mode || "today";
 
-  const DATA_URL = "https://yamagen.github.io/aeadj/aead.json";
+  const DATA_URL = location.hostname === "localhost" ? new URL("../aeadj/aead.json", location.href).href : "https://yamagen.github.io/aeadj/aead.json";
 
   const AEAD_URL = "https://aead-search.onrender.com/";
 
@@ -564,7 +564,8 @@
       }
 
       const data = await response.json();
-      const entry = selectEntry(await filterJLPT(data));
+      const debug = new URLSearchParams(location.search).has("debug");
+      const entry = selectEntry(debug ? data : await filterJLPT(data));
 
       if (!entry) {
         throw new Error("No expression found");
