@@ -105,8 +105,8 @@
 }
 
 .quiz-input {
-  font-family: monospace;
-  font-size: 1.5em;
+  font-family: "Noto Sans Mono CJK JP", monospace;
+  font-size: 24px;
   letter-spacing: 0;
   width: 100%;
   box-sizing: border-box;
@@ -122,8 +122,8 @@
 }
 
 .feedback {
-  font-family: monospace;
-  font-size: 1.5em;
+  font-family: "Noto Sans Mono CJK JP", monospace;
+  font-size: 24px;
   letter-spacing: 0;
   margin-top: 0;
   padding: 0 8px;
