@@ -267,13 +267,15 @@ The widget provides direct access to the original AEAD entry and to AEAD-Search,
 
 <img src="images/aeadSticker02.png" alt="AEAD/J Reptile" width="150" align="right">
 
-The AEAD/J mascot is a pink reptile speaking into a microphone.
+The AEAD/J mascot, **Repa-chan**, is a pink reptile speaking into a microphone.
+
+Repa-chan and Repo-chan were named on December 24, 2026.
 
 The idea of the reptile originated from **SpRep**, an abbreviation of Spaced Repetition.
 
 The mascot represents the enjoyment of expressing oneself and participating in everyday conversations.
 
-AEAD/J shares its reptile motif with its sister project, AQAD/J, whose blue reptile wears headphones, reads, writes, and learns with a computer.
+AEAD/J shares its reptile motif with its sister project, AQAD/J, whose blue reptile, **Repo-chan**, wears headphones, reads, writes, and learns with a computer.
 
 Together, they represent complementary aspects of language learning: encountering language and using language.
 
