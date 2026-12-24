@@ -531,9 +531,16 @@
 
       button.className = "choice-item";
       renderText(button, word);
+      button.querySelectorAll("rt").forEach((rt) => {
+        rt.style.visibility = "hidden";
+      });
 
       button.addEventListener("click", () => {
         feedback.replaceChildren();
+
+        container.querySelectorAll("rt").forEach((rt) => {
+          rt.style.visibility = "visible";
+        });
 
         const span = document.createElement("span");
 
