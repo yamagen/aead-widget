@@ -25,6 +25,8 @@
   <body>
     <h1>AEAD Widget</h1>
 
+    <img src="images/qr20261225AEAD.png" alt="AEAD/J QR" width="100" style="float: right" />
+    <img src="images/aeadSticker02.png" alt="AEAD/J mascot" width="100" style="float: right" />
     <p>Embed a Japanese expression from An Expression A Day (AEAD) in your own website.</p>
 
     <section>
@@ -59,15 +61,37 @@
       <pre><code>&lt;script src="https://yamagen.github.io/aead-widget/aead.js" data-mode="random" data-jlpt="3"&gt;&lt;/script&gt;</code></pre>
 
       <ul>
-        <li><code>data-jlpt="5"</code>: N5 kanji only</li>
-        <li><code>data-jlpt="4"</code>: N5–N4 kanji</li>
-        <li><code>data-jlpt="3"</code>: N5–N3 kanji</li>
-        <li><code>data-jlpt="2"</code>: N5–N2 kanji</li>
-        <li><code>data-jlpt="1"</code>: N5–N1 kanji</li>
-        <li>No <code>data-jlpt</code> attribute: all expressions</li>
+        <li>
+          <code>data-jlpt="5"</code>
+          : N5 kanji only
+        </li>
+        <li>
+          <code>data-jlpt="4"</code>
+          : N5–N4 kanji
+        </li>
+        <li>
+          <code>data-jlpt="3"</code>
+          : N5–N3 kanji
+        </li>
+        <li>
+          <code>data-jlpt="2"</code>
+          : N5–N2 kanji
+        </li>
+        <li>
+          <code>data-jlpt="1"</code>
+          : N5–N1 kanji
+        </li>
+        <li>
+          No
+          <code>data-jlpt</code>
+          attribute: all expressions
+        </li>
       </ul>
 
-      <p>The filter applies only to the kanji in the target expression, not to the entire conversation or explanatory notes. Expressions containing no kanji are always included. Expressions containing kanji outside the specified range or not listed in the kanji data are excluded.</p>
+      <p>
+        The filter applies only to the kanji in the target expression, not to the entire conversation or explanatory notes. Expressions containing no kanji are always included. Expressions containing kanji outside the specified range or not listed in the kanji
+        data are excluded.
+      </p>
 
       <p>JLPT kanji levels are approximate and are not official JLPT classifications. This filter restricts written kanji, not the difficulty of spoken expressions.</p>
     </section>
