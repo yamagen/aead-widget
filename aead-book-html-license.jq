@@ -163,6 +163,16 @@ body {
   flex-direction: column;
   justify-content: center;
   break-after: page;
+  text-align: center;
+  align-items: center;
+}
+
+.cover .sticker {
+  display: block;
+  width: 90mm;
+  max-width: 100%;
+  height: auto;
+  margin: 8mm auto 4mm;
 }
 
 .cover h1 {
@@ -357,6 +367,7 @@ def cover($items):
   "<h1>An Expression A Day</h1>\n" +
   "<p class=\"subtitle\">AEAD PDF Book</p>\n" +
   "<p class=\"range\">" + range_text($items) + "</p>\n" +
+  "<img class=\"sticker\" src=\"" + (if ($ARGS.named.cover_png // "") != "" then "data:image/png;base64," + ($ARGS.named.cover_png | gsub("\\s"; "")) else "../images/aeadSticker02.png" end) + "\" alt=\"AEAD/J mascot\">\n" +
   "<p class=\"author\">" + (author | htmlesc) + "</p>\n" +
   "<p class=\"license\">" + (license_name | htmlesc) + "</p>\n" +
   "</section>\n";

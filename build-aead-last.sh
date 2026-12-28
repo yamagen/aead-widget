@@ -3,6 +3,10 @@ set -euo pipefail
 
 mkdir -p build
 
+cover_png=$(mktemp)
+trap 'rm -f "$cover_png"' EXIT
+base64 -w0 images/aeadSticker02.png >"$cover_png"
+
 max=$(
   jq '[.[] | select(type=="object" and .number != null) | (.number | tonumber)] | max' aead.json
 )
@@ -23,7 +27,11 @@ jq --argjson first "$first" --argjson last "$last" '
     | select((.number | tonumber) >= $first and (.number | tonumber) <= $last)
   ]
   | sort_by(.number | tonumber)
-' aead.json | jq -r -f aead-book-html-license.jq >"build/${out}.html"
+' aead.json | jq -r \
+  --rawfile cover_png "$cover_png" \
+  -f aead-book-html-license.jq >"build/${out}.html"
+
+
 
 echo "Building ${out}.pdf"
 
