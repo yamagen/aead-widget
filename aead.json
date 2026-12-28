@@ -622,7 +622,10 @@
     "adjusted-expression-ja": "そこまでの(程度:ていど)ではありません",
     "adjusted-expression-en": "It is not to that extent",
     "img-sub": "sokomadejanai01.png",
-    "example-ja": "A「そんなに(嫌:いや)なの？」 B「いや、そこまでじゃないけど」",
+    "example-ja": "A「そんなに(嫌:いや)なの？」 B「いや、*そこまでじゃない*けど」",
+    "example-roman": "A: Sonna ni iya na no? B: Iya, *soko made janai* kedo",
+    "kana-ja": "そこまでじゃない",
+    "distractors": ["それだけじゃない", "そこからじゃない"],
     "example-en": "A: Do you dislike it that much? B: Well, I wouldn't go that far",
     "notes-ja": "「そこまでじゃない」は、相手が示した程度が自分の認識よりも強すぎると感じたときに使う表現です。ここでの「そこ」は物理的な場所ではなく、相手の発話によって示された程度を指しています。例文のBは、Aが想定した程度を否定していますが、嫌だという気持ちそのものを否定しているわけではありません。また、実際にどの程度嫌なのかも明示していません。自分の認識を具体的に述べることなく、相手の認識を修正することができる表現です。",
     "notes-en": "'Soko made janai' is used when the degree suggested by another person is perceived as excessive. Here, 'soko' refers not to a physical location but to a degree indicated by the preceding utterance. In the example, B rejects the degree of dislike suggested by A without necessarily denying the feeling of dislike itself. Nor does B specify the actual degree of dislike. The expression allows speakers to adjust another person's understanding without explicitly specifying their own assessment."
