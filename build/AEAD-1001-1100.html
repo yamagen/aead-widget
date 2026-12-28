@@ -1,0 +1,1088 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An Expression A Day</title>
+<style>
+@page {
+  size: B5;
+  margin: 16mm 14mm 18mm 14mm;
+  @bottom-center {
+    content: counter(page);
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+@page:first {
+  @bottom-center { content: none; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Noto Serif CJK JP", "Noto Serif JP", "Hiragino Mincho ProN", serif;
+  line-height: 1.72;
+  color: #222;
+  overflow-wrap: anywhere;
+}
+
+.cover {
+  min-height: 215mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  break-after: page;
+}
+
+.cover h1 {
+  font-size: 28pt;
+  line-height: 1.2;
+  margin: 0 0 0.25em 0;
+}
+
+.cover .subtitle {
+  font-size: 13pt;
+  margin: 0 0 2em 0;
+}
+
+.cover .range {
+  font-size: 10pt;
+  color: #555;
+}
+
+.cover .author {
+  font-size: 14pt;
+  margin: 2.2em 0 0.4em 0;
+}
+
+.cover .license {
+  font-size: 9pt;
+  color: #555;
+  margin-top: 0.4em;
+}
+
+.colophon {
+  break-before: page;
+  min-height: 215mm;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  font-size: 9.5pt;
+}
+
+.colophon h1 {
+  font-size: 16pt;
+  border-bottom: 1px solid #aaa;
+  padding-bottom: 0.4em;
+  margin-bottom: 1em;
+}
+
+.colophon dl {
+  display: grid;
+  grid-template-columns: 16mm 1fr;
+  gap: 0.35em 1em;
+}
+
+.colophon dt {
+  font-weight: 700;
+}
+
+.colophon dd {
+  margin: 0;
+}
+
+.entry {
+  break-after: page;
+}
+
+.entry-header {
+  margin-bottom: 1.2em;
+  border-bottom: 1px solid #aaa;
+  padding-bottom: 0.7em;
+}
+
+.meta {
+  font-size: 8.5pt;
+  color: #666;
+  margin: 0 0 0.4em 0;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: 18pt;
+  line-height: 1.25;
+  margin: 0;
+  font-weight: 700;
+}
+
+.expression-ja {
+  font-size: 23pt;
+  line-height: 1.65;
+  margin: 0.8em 0 0.25em 0;
+}
+
+.roman {
+  font-size: 10.5pt;
+  color: #555;
+  margin: 0.1em 0;
+  font-style: italic;
+}
+
+.expression-en {
+  font-size: 14pt;
+  line-height: 1.45;
+  margin: 0.4em 0 1em 0;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 10.5pt;
+  margin: 1.1em 0 0.35em 0;
+  padding-bottom: 0.12em;
+  border-bottom: 1px solid #ddd;
+  color: #333;
+}
+
+p {
+  margin: 0.25em 0 0.55em 0;
+}
+
+.en {
+  font-family: "TeX Gyre Termes", "Noto Serif", serif;
+}
+
+ul {
+  margin: 0.2em 0 0.8em 1.2em;
+  padding: 0;
+}
+
+li {
+  margin: 0.25em 0;
+}
+
+.chip {
+  display: inline-block;
+  border: 1px solid #bbb;
+  border-radius: 999px;
+  padding: 0.05em 0.55em;
+  margin: 0 0.25em 0.3em 0;
+  font-size: 8.5pt;
+  line-height: 1.5;
+}
+
+.image {
+  margin: 0.8em 0 0.6em 0;
+  text-align: center;
+}
+
+.image img {
+  max-width: 70%;
+  max-height: 58mm;
+  object-fit: contain;
+}
+
+ruby { ruby-position: over; }
+rt { font-size: 0.46em; }
+
+@media screen {
+  html {
+    background: #eee;
+  }
+
+  body {
+    max-width: 860px !important;
+    margin: 2.5rem auto !important;
+    padding: 2rem 2.5rem !important;
+    box-sizing: border-box !important;
+    background: white;
+  }
+
+  .cover,
+  .entry,
+  .colophon {
+    box-sizing: border-box !important;
+  }
+}
+
+
+
+
+</style>
+</head>
+<body>
+<section class="cover">
+<h1>An Expression A Day</h1>
+<p class="subtitle">AEAD PDF Book</p>
+<p class="range">No. 1001-1016 / 16 entries</p>
+<p class="author">Hilofumi Yamamoto, Ph.D.</p>
+<p class="license">Creative Commons Attribution 4.0 International (CC BY 4.0)</p>
+</section>
+<article class="entry" id="aead-1001">
+<header class="entry-header">
+<p class="meta">2027.01.06 Wed / No. 1001 / sottoshitoko</p>
+<h1>Let's Leave Them Be</h1>
+</header>
+<main>
+<p class="expression-ja">そっとしとこ</p>
+<p class="roman">sotto shitoko</p>
+<p class="expression-en">Let's leave them be</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">そっとしておこう</span><br><span class="en">Let's leave them alone</span></li>
+<li><span class="ja">そっとしておいて</span><br><span class="en">Just leave them be</span></li>
+<li><span class="ja">そっとしてあげよう</span><br><span class="en">Let's give them some space</span></li>
+<li><span class="ja">そっとしといたほうがいい</span><br><span class="en">We'd better leave them alone</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">このまま、そっとしておきましょう</p>
+<p class="en">Let's leave them undisturbed</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「ぐっすり<ruby>寝<rt>ね</rt></ruby>てるよ」 B「そうね、そっとしとこ」</p>
+<p class="en">A: They're fast asleep. B: Yeah, let's leave them be</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Sotto shitoko&quot; is a colloquial contraction of &quot;sotto shite okou&quot;. It expresses a deliberate decision not to intervene, based on an immediate situation or information received from another person. In the example, B responds to A's information by deciding not to disturb the sleeping person. Doing nothing and choosing to do nothing are not the same. This expression conveys the latter. It can also be used when someone is grieving or thinking alone. It does not require a listener and may be uttered when the speaker decides how to act in response to an observed situation</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">intentional non-intervention</span>
+<span class="chip">consideration for others</span>
+<span class="chip">maintaining the current situation</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">contraction</span>
+<span class="chip">situational judgment</span>
+<span class="chip">non-intervention</span>
+<span class="chip">consideration</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1002">
+<header class="entry-header">
+<p class="meta">2027.01.07 Thu / No. 1002 / janaosarada</p>
+<h1>All the More Reason, Then</h1>
+</header>
+<main>
+<p class="expression-ja">じゃ、なおさらだ</p>
+<p class="roman">ja, naosara da</p>
+<p class="expression-en">All the more reason, then</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">それならなおさらだ</span><br><span class="en">All the more reason in that case</span></li>
+<li><span class="ja">だったらなおさらだ</span><br><span class="en">Then that's even more reason</span></li>
+<li><span class="ja">なおさらだよ</span><br><span class="en">Even more so</span></li>
+<li><span class="ja">なおさらじゃない</span><br><span class="en">Isn't that all the more reason?</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">それなら、<ruby>歩<rt>ある</rt></ruby>くのはさらに<ruby>大変<rt>たいへん</rt></ruby>でしょう</p>
+<p class="en">In that case, walking would be even more difficult</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「ここからだと、<ruby>歩<rt>ある</rt></ruby>くのはきついよ」 B「<ruby>荷物<rt>にもつ</rt></ruby>もあるんだけど」 A「じゃ、なおさらだ」</p>
+<p class="en">A: It's a tough walk from here. B: I've got luggage too. A: Then it'll be even harder</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Ja, naosara da&quot; reinforces an existing judgment in response to newly received information. Rather than simply expressing emphasis, &quot;naosara&quot; presupposes a comparison between two situations along a shared scale. In the example, walking without luggage and walking with luggage are compared in terms of how difficult the walk would be. Neither the two situations being compared nor the scale of comparison is explicitly stated in the utterance itself. The speaker retains the understanding established through the preceding interaction and immediately updates the judgment by incorporating new information</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">reinforcing an existing judgment</span>
+<span class="chip">incorporating new information</span>
+<span class="chip">comparing degrees</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">response expression</span>
+<span class="chip">comparison</span>
+<span class="chip">degree</span>
+<span class="chip">cognition</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1003">
+<header class="entry-header">
+<p class="meta">2027.01.08 Fri / No. 1003 / heyahitotsuasonderu</p>
+<h1>We've Got a Room Sitting Unused</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>部屋<rt>へや</rt></ruby>、ひとつ、<ruby>遊<rt>あそ</rt></ruby>んでる</p>
+<p class="roman">Heya, hitotsu, asonderu</p>
+<p class="expression-en">We've got a room sitting unused</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">部屋がひとつ遊んでる</span><br><span class="en">One room is sitting unused</span></li>
+<li><span class="ja">ひと部屋遊んでるよ</span><br><span class="en">We've got a spare room</span></li>
+<li><span class="ja">遊んでる部屋があるよ</span><br><span class="en">We've got a room we're not using</span></li>
+<li><span class="ja">部屋がひとつ<ruby>空<rt>あ</rt></ruby>いてるよ</span><br><span class="en">We have a room available</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja"><ruby>現在<rt>げんざい</rt></ruby>、<ruby>使<rt>つか</rt></ruby>っていない部屋がひとつあります</p>
+<p class="en">We currently have one room that is not being used</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>部屋<rt>へや</rt></ruby>、<ruby>探<rt>さが</rt></ruby>してる」 B「うちでよければ。部屋、ひとつ<ruby>遊<rt>あそ</rt></ruby>んでるよ」</p>
+<p class="en">A: I'm looking for a room. B: If you don't mind staying at my place, we've got a room sitting unused</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Asonderu&quot; can describe not only people playing but also resources that are available for use yet remain unused. While &quot;aite iru&quot; describes something as unoccupied or available, &quot;asonde iru&quot; conveys the recognition that a potentially useful resource is not being utilized. This usage extends beyond rooms to machines, cars, computers, money, and other resources. In the example, upon learning that the other person is looking for a room, the speaker recognizes an unused room at their own place as something they can offer. The utterance also presents information incrementally: the entity, its quantity, and its state. The relationships between these elements are understood without explicit particles</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">recognition of unused resources</span>
+<span class="chip">indicating availability</span>
+<span class="chip">offering resources</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">metaphor</span>
+<span class="chip">particle omission</span>
+<span class="chip">resources</span>
+<span class="chip">availability</span>
+<span class="chip">incremental information presentation</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1004">
+<header class="entry-header">
+<p class="meta">2027.01.09 Sat / No. 1004 / soutobakarimoienai</p>
+<h1>That's Not Necessarily the Case</h1>
+</header>
+<main>
+<p class="expression-ja">そうとばかりも<ruby>言<rt>い</rt></ruby>えない</p>
+<p class="roman">Sou to bakari mo ienai</p>
+<p class="expression-en">That's not necessarily the case</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">そうとも言えない</span><br><span class="en">You can't quite say that</span></li>
+<li><span class="ja">そうとは<ruby>限<rt>かぎ</rt></ruby>らない</span><br><span class="en">That's not always the case</span></li>
+<li><span class="ja"><ruby>一概<rt>いちがい</rt></ruby>には言えない</span><br><span class="en">You can't make a blanket statement like that</span></li>
+<li><span class="ja">必ずしもそうとは言えない</span><br><span class="en">That's not necessarily true</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja"><ruby>必<rt>かなら</rt></ruby>ずしもそうであるとは言えません</p>
+<p class="en">That is not necessarily the case</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>安<rt>やす</rt></ruby>いほうが<ruby>売<rt>う</rt></ruby>れるんじゃない？」 B「いや、そうとばかりも<ruby>言<rt>い</rt></ruby>えないよ」</p>
+<p class="en">A: Wouldn't cheaper products sell better? B: Well, that's not necessarily the case</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Sou to bakari mo ienai&quot; does not completely reject a judgment presented by another person but indicates that the judgment alone cannot account for every relevant situation. &quot;Sou&quot; refers to the judgment just presented, while &quot;bakari&quot; restricts the judgment to that particular interpretation. Negating this restriction leaves room for alternative possibilities. In the example, the speaker does not deny the relationship between lower prices and better sales but suggests that price alone cannot account for sales performance. The expression allows the speaker to immediately limit the scope of another person's judgment without explicitly presenting counterexamples or alternative factors</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">limiting the scope of a judgment</span>
+<span class="chip">partial negation</span>
+<span class="chip">suggesting alternative possibilities</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">response expression</span>
+<span class="chip">judgment</span>
+<span class="chip">partial negation</span>
+<span class="chip">generalization</span>
+<span class="chip">anaphora</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1005">
+<header class="entry-header">
+<p class="meta">2027.01.10 Sun / No. 1005 / sokowonantoka</p>
+<h1>Please, Can't You Do Something?</h1>
+</header>
+<main>
+<p class="expression-ja">そこをなんとか</p>
+<p class="roman">Soko wo nantoka</p>
+<p class="expression-en">Please, can't you do something?</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">そこをなんとかしてよ</span><br><span class="en">Come on, do something about that</span></li>
+<li><span class="ja">そこをなんとか<ruby>お願い<rt>おねが</rt></ruby>いします</span><br><span class="en">Please, see what you can do</span></li>
+<li><span class="ja">なんとかならない？</span><br><span class="en">Isn't there some way?</span></li>
+<li><span class="ja">なんとかしてもらえない？</span><br><span class="en">Couldn't you work something out?</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">そこをなんとかしていただけませんか？</p>
+<p class="en">Couldn't you find some way to make that work?</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「これ<ruby>以上<rt>いじょう</rt></ruby>、<ruby>安<rt>やす</rt></ruby>くするのは<ruby>無理<rt>むり</rt></ruby>ですよ」 B「そこをなんとか」</p>
+<p class="en">A: I can't go any lower. B: Please, can't you do something?</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Soko wo nantoka&quot; is used to plead for a solution even after another person has indicated that something is difficult or impossible. &quot;Soko&quot; refers to the difficulty just presented, and &quot;wo&quot; marks it as the target of the requested intervention. &quot;Nantoka&quot; leaves the specific means of resolving the difficulty unspecified, allowing the other person to choose a solution. In the example, rather than accepting the refusal to lower the price as the end of the negotiation, the speaker asks for reconsideration. Although no predicate explicitly specifies the requested action, the utterance functions as a plea through its relationship with the preceding utterance</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">requesting reconsideration of a judgment</span>
+<span class="chip">continuing negotiation</span>
+<span class="chip">leaving the solution unspecified</span>
+<span class="chip">pleading</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">response expression</span>
+<span class="chip">negotiation</span>
+<span class="chip">request</span>
+<span class="chip">anaphora</span>
+<span class="chip">implicit predicate</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1006">
+<header class="entry-header">
+<p class="meta">2027.01.11 Mon / No. 1006 / imawachiryounisennenshite</p>
+<h1>For Now, Just Focus on Getting Better</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>今<rt>いま</rt></ruby>は、<ruby>治療<rt>ちりょう</rt></ruby>に<ruby>専念<rt>せんねん</rt></ruby>して</p>
+<p class="roman">Ima wa, chiryou ni sennen shite</p>
+<p class="expression-en">For now, just focus on getting better</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">今は治療に専念してください</span><br><span class="en">For now, please focus on your treatment</span></li>
+<li><span class="ja">今は<ruby>体<rt>からだ</rt></ruby>のことだけ<ruby>考<rt>かんが</rt></ruby>えて</span><br><span class="en">Just think about your health for now</span></li>
+<li><span class="ja"><ruby>仕事<rt>しごと</rt></ruby>のことはいいから</span><br><span class="en">Don't worry about work</span></li>
+<li><span class="ja">今はゆっくり<ruby>休<rt>やす</rt></ruby>んで</span><br><span class="en">Just get some rest for now</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">今はほかのことを<ruby>気<rt>き</rt></ruby>にせず、治療に専念してください</p>
+<p class="en">For the time being, please concentrate on your treatment without worrying about other things</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>仕事<rt>しごと</rt></ruby>のことが<ruby>気<rt>き</rt></ruby>になって...」 B「<ruby>今<rt>いま</rt></ruby>は、<ruby>治療<rt>ちりょう</rt></ruby>に<ruby>専念<rt>せんねん</rt></ruby>して」</p>
+<p class="en">A: I keep worrying about work... B: For now, just focus on getting better</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Ima wa, chiryou ni sennen shite&quot; encourages someone undergoing medical treatment to prioritize their treatment without worrying about other matters. The temporal restriction expressed by &quot;ima wa&quot; allows the speaker to suggest a change in current priorities without denying the importance of the other person's concerns. In the example, upon learning that the other person is worried about work, the speaker conveys that it is acceptable to set that concern aside temporarily. Ending the utterance with the te-form allows it to function as a caring request</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">expressing concern for the other person</span>
+<span class="chip">reprioritization</span>
+<span class="chip">relieving psychological burden</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">response expression</span>
+<span class="chip">consideration</span>
+<span class="chip">temporal restriction</span>
+<span class="chip">prioritization</span>
+<span class="chip">te-form</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1007">
+<header class="entry-header">
+<p class="meta">2027.01.12 Tue / No. 1007 / torihadagatatta</p>
+<h1>That Gave Me Goosebumps</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>鳥肌<rt>とりはだ</rt></ruby>が<ruby>立<rt>た</rt></ruby>った</p>
+<p class="roman">Torihada ga tatta</p>
+<p class="expression-en">That gave me goosebumps</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">鳥肌が立つよ</span><br><span class="en">That gives me goosebumps</span></li>
+<li><span class="ja">鳥肌もんだよ</span><br><span class="en">That's enough to give you goosebumps</span></li>
+<li><span class="ja">ぞくっとした</span><br><span class="en">I felt a shiver</span></li>
+<li><span class="ja"><ruby>身震<rt>みぶる</rt></ruby>いした</span><br><span class="en">I shuddered</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">鳥肌が立つほど<ruby>強<rt>つよ</rt></ruby>い<ruby>感動<rt>かんどう</rt></ruby>を<ruby>覚<rt>おぼ</rt></ruby>えました</p>
+<p class="en">I was so deeply moved that I got goosebumps</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「すごい<ruby>歌声<rt>うたごえ</rt></ruby>だったね」 B「うん、<ruby>鳥肌<rt>とりはだ</rt></ruby>が<ruby>立<rt>た</rt></ruby>ったよ」</p>
+<p class="en">A: What an amazing voice! B: Yeah, it gave me goosebumps</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Torihada ga tatta&quot; indirectly conveys the intensity of an emotional experience by presenting a bodily reaction. Getting goosebumps is not restricted to a particular emotion and may accompany feelings such as admiration, fear, surprise, or disgust. The specific emotion experienced is understood from the situation in which the utterance occurs. In the example, in response to the other person's positive assessment of a singing voice, the speaker presents a bodily reaction, simultaneously expressing agreement and conveying how deeply they were moved. An emotional experience can thus be shared through a bodily reaction without explicitly naming the emotion</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">reporting a bodily reaction</span>
+<span class="chip">conveying emotional intensity</span>
+<span class="chip">sharing an emotional experience</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">response expression</span>
+<span class="chip">bodily reaction</span>
+<span class="chip">emotion</span>
+<span class="chip">being moved</span>
+<span class="chip">idiomatic expression</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1008">
+<header class="entry-header">
+<p class="meta">2027.01.13 Wed / No. 1008 / dameoshini</p>
+<h1>Just to Be Absolutely Sure</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>駄目押<rt>だめお</rt></ruby>しにもう<ruby>一回<rt>いっかい</rt></ruby></p>
+<p class="roman">Dameoshi ni mou ikkai</p>
+<p class="expression-en">One more time, just to be absolutely sure</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja"><ruby>駄目押<rt>だめお</rt></ruby>しにもう<ruby>一度<rt>いちど</rt></ruby></span><br><span class="en">Once more, just to be absolutely sure</span></li>
+<li><span class="ja"><ruby>念<rt>ねん</rt></ruby>のためもう<ruby>一回<rt>いっかい</rt></ruby></span><br><span class="en">One more time, just in case</span></li>
+<li><span class="ja">もう<ruby>一回<rt>いっかい</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>しとこう</span><br><span class="en">Let's check one more time</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">駄目押しにもう一度確認しておきましょう</p>
+<p class="en">Let's check once more to make absolutely sure</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「もう<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>うけど」 B「<ruby>駄目押<rt>だめお</rt></ruby>しにもう<ruby>一回<rt>いっかい</rt></ruby><ruby>確認<rt>かくにん</rt></ruby>しとこう」</p>
+<p class="en">A: I think everything is fine now. B: Let's check one more time, just to be absolutely sure</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Dameoshi ni&quot; introduces an additional action intended to reinforce an outcome that is already considered satisfactory or nearly secured. While &quot;nen no tame&quot; emphasizes taking precautions against possible problems, &quot;dameoshi ni&quot; emphasizes making an already favorable outcome more certain. In the example, the speaker proposes an additional check without rejecting the other person's assessment. Originally derived from the game of Go, the expression is now widely used in sports and everyday situations</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">proposing an additional action</span>
+<span class="chip">reinforcing the certainty of an outcome</span>
+<span class="chip">making a final check</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">colloquial</span>
+<span class="chip">suggestion</span>
+<span class="chip">additional action</span>
+<span class="chip">certainty</span>
+<span class="chip">idiomatic expression</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1009">
+<header class="entry-header">
+<p class="meta">2027.01.14 Thu / No. 1009 / sokomadewakiitenai</p>
+<h1>I Didn't Ask for All That</h1>
+</header>
+<main>
+<p class="expression-ja">そこまでは<ruby>聞<rt>き</rt></ruby>いてない</p>
+<p class="roman">Soko made wa kiitenai</p>
+<p class="expression-en">I didn't ask for all that</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">そこまで聞いてないよ</span><br><span class="en">I didn't ask for that much detail</span></li>
+<li><span class="ja">そこまで<ruby>言<rt>い</rt></ruby>わなくても</span><br><span class="en">You don't have to go into all that</span></li>
+<li><span class="ja">そこまでは<ruby>知<rt>し</rt></ruby>りたくない</span><br><span class="en">I don't want to know that much</span></li>
+<li><span class="ja">そんなことまで聞いてないよ</span><br><span class="en">I didn't ask about that</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">そこまで<ruby>詳<rt>くわ</rt></ruby>しく<ruby>説明<rt>せつめい</rt></ruby>していただかなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です</p>
+<p class="en">You don't need to go into that much detail</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>田中<rt>たなか</rt></ruby>さん、<ruby>今日<rt>きょう</rt></ruby><ruby>来<rt>こ</rt></ruby>ないの？」 B「うん、<ruby>来<rt>こ</rt></ruby>ないよ、<ruby>昨日<rt>きのう</rt></ruby><ruby>奥<rt>おく</rt></ruby>さんとけんかしたらしくて」 A「いやいや、そこまでは<ruby>聞<rt>き</rt></ruby>いてない」</p>
+<p class="en">A: Isn't Tanaka coming today? B: No, apparently he had an argument with his wife yesterday. A: No, no, I didn't ask for all that</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Soko made wa kiitenai&quot; can be used to intervene when another person provides information beyond the scope established by a question. Here, &quot;soko&quot; does not refer to a physical location but to a point reached in the unfolding provision of information. Interestingly, the same expression can be used in two contrasting situations: an excess of information and a lack of information. When &quot;kiku&quot; refers to asking a question, the expression indicates that information beyond what was requested has been provided. When &quot;kiku&quot; refers to receiving information, it indicates that information of that extent has not been received. The interpretation depends on the situation in which the utterance occurs. In the example, the expression is used as a reaction to an excess of information</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">intervening in information provision</span>
+<span class="chip">adjusting the scope of information provided</span>
+<span class="chip">restraining excessive explanation</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">deictic expression</span>
+<span class="chip">scope</span>
+<span class="chip">information</span>
+<span class="chip">intervention</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1010">
+<header class="entry-header">
+<p class="meta">2027.01.15 Fri / No. 1010 / suujigaagaranai</p>
+<h1>The Numbers Aren't Going Up</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>数字<rt>すうじ</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がらない</p>
+<p class="roman">Suuji ga agaranai</p>
+<p class="expression-en">The numbers aren't going up</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">なかなか<ruby>数字<rt>すうじ</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がらない</span><br><span class="en">The numbers just won't go up</span></li>
+<li><span class="ja"><ruby>数字<rt>すうじ</rt></ruby>が<ruby>伸<rt>の</rt></ruby>びない</span><br><span class="en">The numbers aren't growing</span></li>
+<li><span class="ja"><ruby>数字<rt>すうじ</rt></ruby>がついてこない</span><br><span class="en">The numbers aren't reflecting our efforts</span></li>
+<li><span class="ja"><ruby>数字<rt>すうじ</rt></ruby>が<ruby>動<rt>うご</rt></ruby>かない</span><br><span class="en">The numbers aren't moving</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja"><ruby>期待<rt>きたい</rt></ruby>していたほど<ruby>成果<rt>せいか</rt></ruby>が<ruby>出<rt>で</rt></ruby>ていません</p>
+<p class="en">We aren't seeing the results we had hoped for</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>広告<rt>こうこく</rt></ruby>も<ruby>増<rt>ふ</rt></ruby>やしたんですけどね」 B「それでも、<ruby>数字<rt>すうじ</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がらないんですよ」</p>
+<p class="en">A: We've increased our advertising, too. B: But the numbers just aren't going up</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Suuji ga agaranai&quot; is used when numerical indicators of shared interest, such as sales, grades, audience ratings, or website traffic, fail to increase as expected. Here, &quot;suuji&quot; can refer to a particular metric without explicitly naming it, since its reference is understood through the situation and the participants' shared knowledge. Furthermore, &quot;agaranai&quot; does not simply describe a lack of numerical change. It also reflects the speaker's expectation that the numbers should increase. In this example, the participants share a concern that increasing advertising has not produced the expected results</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">recognizing a lack of progress</span>
+<span class="chip">indicating a gap between expectations and reality</span>
+<span class="chip">sharing concerns about performance</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">numbers</span>
+<span class="chip">evaluation</span>
+<span class="chip">expectation</span>
+<span class="chip">performance</span>
+<span class="chip">shared understanding</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1011">
+<header class="entry-header">
+<p class="meta">2027.01.16 Sat / No. 1011 / sokomadetowane</p>
+<h1>I Had No Idea It Was That Bad</h1>
+</header>
+<main>
+<p class="expression-ja">そこまでとはね</p>
+<p class="roman">Soko made to wa ne</p>
+<p class="expression-en">I had no idea it was that bad</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">まさかそこまでとは</span><br><span class="en">I never imagined it would go that far</span></li>
+<li><span class="ja">いやあ、そこまでとはね</span><br><span class="en">Wow, I had no idea it was that bad</span></li>
+<li><span class="ja">そこまでだったとはね</span><br><span class="en">I didn't realize it had gone that far</span></li>
+<li><span class="ja">そこまでとは<ruby>思<rt>おも</rt></ruby>わなかった</span><br><span class="en">I didn't expect it to be that serious</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">そこまでとは<ruby>思<rt>おも</rt></ruby>っていませんでした</p>
+<p class="en">I hadn't realized it was that serious</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「もう<ruby>三<rt>さん</rt></ruby>か<ruby>月<rt>げつ</rt></ruby>も<ruby>給料<rt>きゅうりょう</rt></ruby>が<ruby>出<rt>で</rt></ruby>てないんだって」 B「えっ、そこまでとはね」</p>
+<p class="en">A: Apparently, they haven't been paid for three months. B: Wow, I had no idea it was that bad</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Soko made to wa ne&quot; is an immediate conversational reaction used upon learning that a situation has gone beyond what one had expected. Here, &quot;soko made&quot; refers to the degree or extent revealed by the preceding utterance, without requiring the speaker to repeat its specific content. &quot;To wa&quot; signals a discrepancy between the newly revealed situation and the speaker's previous expectations, while &quot;ne&quot; invites the interlocutor to share this newly formed understanding. The expression functions as a complete utterance without an explicit predicate such as &quot;omowanakatta&quot; (I didn't expect it). Although the situation in this example is negative, the expression can also be used in response to positive developments, such as unexpectedly impressive achievements or abilities</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">recognizing a degree beyond one's expectations</span>
+<span class="chip">expressing surprise</span>
+<span class="chip">sharing a newly formed understanding</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">degree</span>
+<span class="chip">surprise</span>
+<span class="chip">expectation</span>
+<span class="chip">cognitive update</span>
+<span class="chip">shared understanding</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1012">
+<header class="entry-header">
+<p class="meta">2027.01.17 Sun / No. 1012 / murinandaittemondesuyo</p>
+<h1>That's Asking the Impossible</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>無理難題<rt>むりなんだい</rt></ruby>ってもんですよ</p>
+<p class="roman">Murinandai tte mon desu yo</p>
+<p class="expression-en">That's asking the impossible</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">そりゃ、<ruby>無理難題<rt>むりなんだい</rt></ruby>ですよ</span><br><span class="en">That's an impossible demand</span></li>
+<li><span class="ja">いや、それは<ruby>無理難題<rt>むりなんだい</rt></ruby>でしょう</span><br><span class="en">Come on, that's asking the impossible</span></li>
+<li><span class="ja">そりゃ、<ruby>無理<rt>むり</rt></ruby>ってもんですよ</span><br><span class="en">That's just not realistic</span></li>
+<li><span class="ja">それはちょっと<ruby>無理<rt>むり</rt></ruby>な<ruby>注文<rt>ちゅうもん</rt></ruby>ですよ</span><br><span class="en">That's a rather unreasonable request</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">それは<ruby>実現<rt>じつげん</rt></ruby>が<ruby>難<rt>むずか</rt></ruby>しい<ruby>要求<rt>ようきゅう</rt></ruby>だと<ruby>思<rt>おも</rt></ruby>います</p>
+<p class="en">I think that would be a difficult request to fulfill</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「これ、<ruby>明日<rt>あした</rt></ruby>の<ruby>朝<rt>あさ</rt></ruby>までに<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>翻訳<rt>ほんやく</rt></ruby>してもらえませんか？」 B「えっ、そりゃ、<ruby>無理難題<rt>むりなんだい</rt></ruby>ってもんですよ」</p>
+<p class="en">A: Could you translate all of this by tomorrow morning? B: What? Come on, that's asking the impossible</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">&quot;Murinandai tte mon desu yo&quot; is an immediate conversational reaction used when the speaker judges that a request goes beyond what can reasonably be accomplished. &quot;Murinandai&quot; refers to an extremely difficult or unreasonable demand. Particularly important here is the colloquial construction &quot;tte mon desu yo&quot;. Rather than simply stating that the speaker cannot fulfill the request, this construction presents the demand itself as unreasonable according to generally applicable standards of judgment. In this example, &quot;sorya&quot;, a colloquial form of &quot;sore wa&quot;, refers to the entire request made in the preceding utterance. Without repeating the content of the request, the speaker immediately expresses surprise and an evaluation of its reasonableness</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">pointing out the unreasonableness of a demand</span>
+<span class="chip">assessing feasibility</span>
+<span class="chip">expressing an objection to a request</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">request</span>
+<span class="chip">evaluation</span>
+<span class="chip">judgment</span>
+<span class="chip">objection</span>
+<span class="chip">four-character idiom</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1013">
+<header class="entry-header">
+<p class="meta">2027.01.18 Mon / No. 1013 / muriitteruttewakatterundesukedo</p>
+<h1>I know I'm asking a lot, but...</h1>
+</header>
+<main>
+<p class="expression-ja"><ruby>無理<rt>むり</rt></ruby><ruby>言<rt>い</rt></ruby>ってるって、わかってるんですけど</p>
+<p class="roman">Muri itteru tte, wakatteru n desu kedo.</p>
+<p class="expression-en">I know I'm asking a lot, but...</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja"><ruby>無理<rt>むり</rt></ruby><ruby>言<rt>い</rt></ruby>ってるのはわかってるんですけど</span><br><span class="en">I know I'm asking a lot, but...</span></li>
+<li><span class="ja">無理を<ruby>承知<rt>しょうち</rt></ruby>でお<ruby>願<rt>ねが</rt></ruby>いするんですけど</span><br><span class="en">I know this is a lot to ask, but...</span></li>
+<li><span class="ja"><ruby>無茶<rt>むちゃ</rt></ruby>言ってるのはわかってるんだけど</span><br><span class="en">I know I'm being unreasonable, but...</span></li>
+<li><span class="ja">無理なのはわかってるんですけど</span><br><span class="en">I know it's probably impossible, but...</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja"><ruby>無理<rt>むり</rt></ruby>なことを<ruby>言<rt>い</rt></ruby>っているのは<ruby>承知<rt>しょうち</rt></ruby>しているのですが</p>
+<p class="en">I realize that I'm making an unreasonable request, but...</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>納品<rt>のうひん</rt></ruby>は<ruby>金曜日<rt>きんようび</rt></ruby>になります」 B「<ruby>無理<rt>むり</rt></ruby><ruby>言<rt>い</rt></ruby>ってるって、わかってるんですけど、...」</p>
+<p class="en">A: Delivery will be on Friday. B: I know I'm asking a lot, but...</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">'Muri itteru tte, wakatteru n desu kedo' is used when speakers make a difficult request while acknowledging that they are asking a lot of the listener. In 'muri itteru', the particle 'o' is omitted, and 'itte iru' is contracted to 'itteru'. The quotative 'tte' introduces the content of the speaker's awareness: that they are making an unreasonable request. By acknowledging this themselves, speakers anticipate a possible negative assessment from the listener before it is expressed. This allows them to continue making the request while showing awareness of the listener's circumstances. 'N desu kedo' introduces the request that follows, but when the request is already understood, speakers can also end their utterance with 'kedo' and wait for the listener's response.</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">mitigation of a request</span>
+<span class="chip">awareness of an unreasonable request</span>
+<span class="chip">anticipation of the listener's negative assessment</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">request</span>
+<span class="chip">demand</span>
+<span class="chip">self-awareness</span>
+<span class="chip">anticipation</span>
+<span class="chip">consideration</span>
+<span class="chip">mitigation</span>
+<span class="chip">particle omission</span>
+<span class="chip">contraction</span>
+<span class="chip">quotation</span>
+<span class="chip">unfinished utterance</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1014">
+<header class="entry-header">
+<p class="meta">2027.01.19 Tue / No. 1014 / sokowonantokanarimasenka</p>
+<h1>Isn't there some way around that?</h1>
+</header>
+<main>
+<p class="expression-ja">そこをなんとかなりませんか？</p>
+<p class="roman">Soko o nantoka narimasen ka?</p>
+<p class="expression-en">Isn't there some way around that?</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">そこをなんとか</span><br><span class="en">There must be some way...</span></li>
+<li><span class="ja">そこをなんとかお<ruby>願<rt>ねが</rt></ruby>いします</span><br><span class="en">Please, can't you make an exception?</span></li>
+<li><span class="ja">そこをなんとかできませんか？</span><br><span class="en">Is there anything you can do about that?</span></li>
+<li><span class="ja">そこをなんとかしていただけませんか？</span><br><span class="en">Could you possibly work something out?</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">その<ruby>点<rt>てん</rt></ruby>について、なんとかご<ruby>対応<rt>たいおう</rt></ruby>いただけないでしょうか？</p>
+<p class="en">Would it be possible for you to find a way to accommodate my request?</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>申<rt>もう</rt></ruby>し<ruby>込<rt>こ</rt></ruby>みの<ruby>締<rt>し</rt></ruby>め<ruby>切<rt>き</rt></ruby>りは<ruby>昨日<rt>きのう</rt></ruby>だったんですよ」 B「そこをなんとかなりませんか？」</p>
+<p class="en">A: The application deadline was yesterday. B: Isn't there some way around that?</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">'Soko o nantoka narimasen ka?' is used when the listener has presented a constraint or difficulty that prevents the speaker's request from being fulfilled. The speaker asks whether the constraint can be relaxed or an alternative solution can be found. 'Soko' refers not to a physical location but to the condition or problem just presented by the listener. 'Soko o' is not the direct object of 'naru'; it identifies the point at which the speaker wants the listener to intervene. 'Nantoka' leaves the specific solution unstated, allowing the listener to decide how to resolve the problem. Rather than directly requesting an action with 'nantoka shite kudasai', the speaker asks about the possibility of a solution. The shorter expression 'soko o nantoka' can also convey a similar request without an explicit predicate.</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">request for relaxation of a constraint</span>
+<span class="chip">request for reconsideration</span>
+<span class="chip">leaving the solution to the listener</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">demonstrative</span>
+<span class="chip">reference</span>
+<span class="chip">request</span>
+<span class="chip">negotiation</span>
+<span class="chip">constraint</span>
+<span class="chip">reconsideration</span>
+<span class="chip">solution</span>
+<span class="chip">immediate reaction</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1015">
+<header class="entry-header">
+<p class="meta">2027.01.20 Wed / No. 1015 / sokomadewaittenai</p>
+<h1>I Wouldn't Go That Far</h1>
+</header>
+<main>
+<p class="expression-ja">そこまでは<ruby>言<rt>い</rt></ruby>ってない</p>
+<p class="roman">Soko made wa itte nai</p>
+<p class="expression-en">I wouldn't go that far</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">いや、そこまでは<ruby>言<rt>い</rt></ruby>ってないよ</span><br><span class="en">No, I wouldn't go that far</span></li>
+<li><span class="ja">そこまで言ってないけど</span><br><span class="en">I didn't say that much</span></li>
+<li><span class="ja">そこまでは言ってないんだけど</span><br><span class="en">That's not quite what I said</span></li>
+<li><span class="ja">そこまでのことは言ってないよ</span><br><span class="en">I didn't go as far as saying that</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">そこまでのことは<ruby>言<rt>い</rt></ruby>っていません</p>
+<p class="en">I did not go as far as saying that</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「じゃ、だめだということ？」 B「いや、そこまでは<ruby>言<rt>い</rt></ruby>ってない」</p>
+<p class="en">A: So you're saying it's no good? B: No, I wouldn't go that far</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">'Soko made wa itte nai' is used when speakers feel that the listener's interpretation or conclusion goes beyond what they intended to convey. 'Soko' refers to the interpretation or conclusion just presented by the listener. 'Made' indicates a limit in the degree or scope of interpretation, while 'wa' singles out reaching that limit as the focus of negation. 'Itte nai' is a colloquial contraction of 'itte inai'. In the example, A draws a conclusion from B's preceding remarks by asking whether something is no good. Only after hearing this conclusion does B establish the boundary indicated by 'soko made' and indicate that the original remarks did not extend that far. B does not need to explain what was originally intended. Instead, B simply corrects the scope of A's interpretation. In this way, the boundary of an utterance's meaning can become explicit through the listener's subsequent utterance</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">correction of the scope of interpretation</span>
+<span class="chip">restriction of meaning extension</span>
+<span class="chip">correction of the listener's inference</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">demonstrative</span>
+<span class="chip">reference</span>
+<span class="chip">degree</span>
+<span class="chip">boundary</span>
+<span class="chip">interpretation</span>
+<span class="chip">inference</span>
+<span class="chip">correction</span>
+<span class="chip">negation</span>
+<span class="chip">contraction</span>
+<span class="chip">immediate reaction</span></p>
+
+</section>
+</main>
+</article>
+
+<article class="entry" id="aead-1016">
+<header class="entry-header">
+<p class="meta">2027.01.21 Thu / No. 1016 / sokomadekigamawaranai</p>
+<h1>I Can't Keep Track of Everything</h1>
+</header>
+<main>
+<p class="expression-ja">そこまで<ruby>気<rt>き</rt></ruby>が<ruby>回<rt>まわ</rt></ruby>らない</p>
+<p class="roman">Soko made ki ga mawaranai</p>
+<p class="expression-en">I can't keep track of everything</p>
+<section class="variants">
+<h2>Variants</h2>
+<ul>
+<li><span class="ja">気が回らない</span><br><span class="en">I can't attend to everything</span></li>
+<li><span class="ja">そこまで気が回らなかった</span><br><span class="en">I didn't think of that</span></li>
+<li><span class="ja">そんなところまで気が回らない</span><br><span class="en">I can't attend to every little detail</span></li>
+<li><span class="ja">そこまで気を回す<ruby>余裕<rt>よゆう</rt></ruby>がない</span><br><span class="en">I don't have the mental bandwidth for that</span></li>
+</ul>
+</section>
+<section class="adjusted">
+<h2>Adjusted Expression</h2>
+<p class="ja">そこまで<ruby>気<rt>き</rt></ruby>が<ruby>回<rt>まわ</rt></ruby>りません</p>
+<p class="en">I cannot attend to everything</p>
+
+</section>
+<section class="example">
+<h2>Example</h2>
+<p class="ja">A「<ruby>来週<rt>らいしゅう</rt></ruby>のお<ruby>客<rt>きゃく</rt></ruby>さんのことも<ruby>考<rt>かんが</rt></ruby>えておかないと」 B「いや、そこまで<ruby>気<rt>き</rt></ruby>が<ruby>回<rt>まわ</rt></ruby>らないよ」</p>
+<p class="en">A: We need to think about next week's visitors, too. B: Look, I can't keep track of everything</p>
+
+</section>
+<section class="notes">
+<h2>Notes</h2>
+<p class="en">'Soko made ki ga mawaranai' is used when someone brings up an additional matter that requires attention and the speaker feels unable to attend to it. Here, 'ki' refers to attention or consideration, while 'mawaru' describes attention extending to other matters. 'Soko' refers to the matter just raised by the other person, and 'made' indicates the extent to which one's attention might reach. 'Ki ga mawaranai' describes a state in which one's attention does not extend that far, rather than a deliberate decision not to pay attention. In the example, A points out that preparations for next week's visitors also need to be considered. B does not deny the need for such preparations but indicates a lack of mental capacity to attend to them. The expression 'kangaete okanai to' is a colloquial form in which the latter part of an expression such as 'kangaete okanai to ikenai' is omitted</p>
+
+</section>
+<section class="intent-tags">
+<h2>Intent / Tags</h2>
+<p><strong>Intent EN</strong><br><span class="chip">expression of the limits of attention</span>
+<span class="chip">lack of mental capacity to spare</span>
+<span class="chip">indication of the limits of one's ability to respond</span></p>
+<p><strong>Tags EN</strong><br><span class="chip">immediate grammar</span>
+<span class="chip">spoken</span>
+<span class="chip">demonstrative</span>
+<span class="chip">reference</span>
+<span class="chip">degree</span>
+<span class="chip">boundary</span>
+<span class="chip">attention</span>
+<span class="chip">consideration</span>
+<span class="chip">mental state</span>
+<span class="chip">idiomatic expression</span>
+<span class="chip">immediate reaction</span></p>
+
+</section>
+</main>
+</article>
+<section class="colophon">
+<h1>Colophon</h1>
+<dl>
+<dt>Title</dt><dd>An Expression A Day</dd>
+<dt>Author</dt><dd>Hilofumi Yamamoto, Ph.D.</dd>
+<dt>Range</dt><dd>No. 1001-1016 / 16 entries</dd>
+<dt>License</dt><dd>Creative Commons Attribution 4.0 International (CC BY 4.0)</dd>
+<dt>Source</dt><dd>Generated from AEAD JSON data.</dd>
+</dl>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const number = new URLSearchParams(location.search).get('number');
+  if (!number) return;
+  const entry = document.getElementById('aead-' + number);
+  if (entry) entry.scrollIntoView();
+});
+</script>
+</body>
+</html>
+

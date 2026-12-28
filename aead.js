@@ -4,11 +4,10 @@
   const script = document.currentScript;
   const mode = script.dataset.mode || "today";
 
-  const DATA_URL = location.hostname === "localhost" ? new URL("../aeadj/aead.json", location.href).href : "https://yamagen.github.io/aeadj/aead.json";
-
   const AEAD_URL = "https://aead-search.onrender.com/";
 
   const base = new URL(".", script.src);
+  const DATA_URL = new URL("aead.json", base).href;
   const jlpt = Number(script.dataset.jlpt || 0);
   const kanjiURL = new URL("kanji-jlpt.json", base);
   const converterURL = new URL("js/rom2hil.js", base);
@@ -177,24 +176,33 @@
 .heading-line .ja { margin: 0; }
 .dialogue-line { margin-top: 12px; }
 .dialogue-line .dialogue-ja { margin: 0; }
-.heading-speaker, .conversation-speaker { display: inline-block; vertical-align: baseline; white-space: nowrap; }
+.conversation-speaker { display: inline-block; vertical-align: baseline; white-space: nowrap; }
 </style>
     <div class="card">
       <div class="header"></div>
-      <div class="heading-line"><span class="ja" lang="ja"></span> <button class="heading-speaker" aria-label="Play Japanese audio">🔊</button></div>
+    <div class="heading-line"><span class="ja" lang="ja"></span></div>
       <div class="roman"></div>
       <div class="en"></div>
-      <div class="modes" hidden><button class="browse-button">Browse</button><button class="type-button">Type</button><button class="choice-button">Choice</button></div>
-      <div class="dialogue-line"><span class="dialogue-ja"></span> <button class="conversation-speaker" aria-label="Play conversation" hidden>🔊</button></div><div class="dialogue-roman roman"></div><div class="dialogue-en en"></div><div class="quiz"></div><div class="feedback" aria-live="polite"></div><div class="notes" hidden></div>
+    <div class="modes" hidden>
+      <button class="browse-button">Browse</button>
+      <button class="type-button">Type</button>
+      <button class="choice-button">Choice</button>
+      <button class="conversation-speaker" aria-label="Play conversation" hidden>🔊</button>
+    </div>
+    <div class="dialogue-line">
+      <span class="dialogue-ja"></span> 
+    </div>
+    <div class="dialogue-roman roman"></div><div class="dialogue-en en"></div>
+    <div class="quiz"></div><div class="feedback" aria-live="polite"></div>
+    <div class="notes" hidden></div>
       <div class="footer">
         <span>
           <a class="entry-link" target="_blank" rel="noopener">[AEAD]</a>
           <a class="search-link" target="_blank" rel="noopener">[AEAD-Search]</a>
+          <a class="html-link" target="_blank" rel="noopener">[html]</a>
+          <a class="index-link" target="_blank" rel="noopener">[index]</a>
         </span>
-        
-        
       </div>
-
     </div>
   `;
 
@@ -603,7 +611,7 @@
     browse();
     type.hidden = true;
     choice.hidden = !entry.quizAnswer || !Array.isArray(entry.distractors) || !entry.distractors.length;
-    modes.hidden = choice.hidden && !(entry.quizAnswer && ro.length === 1);
+    modes.hidden = false;
     if (entry.quizAnswer && ro.length === 1) {
       loadConverter()
         .then(() => {
@@ -663,66 +671,16 @@
 
       root.querySelector(".search-link").href = AEAD_URL + "?q=" + encodeURIComponent(reading);
 
-      const button = root.querySelector(".heading-speaker");
+      const n = Number(entry.number);
+      const first = Math.floor((n - 1) / 100) * 100 + 1;
+      const last = first + 99;
+      const pad = (n) => String(n).padStart(3, "0");
+
+      root.querySelector(".html-link").href = new URL(`build/AEAD-${pad(first)}-${pad(last)}.html?number=${n}`, base).href;
+      root.querySelector(".index-link").href = new URL("build/index.html", base).href;
+
       const number = String(entry.number).padStart(4, "0");
       setupQuiz(entry, number);
-      const audio = new Audio();
-
-      const hasTTS = "speechSynthesis" in window;
-      let mp3Ready = false;
-      let japaneseVoice = null;
-
-      function updateButton() {
-        button.hidden = !(mp3Ready || japaneseVoice);
-      }
-
-      function updateVoice() {
-        japaneseVoice = hasTTS ? speechSynthesis.getVoices().find((v) => /^ja(-|$)/i.test(v.lang)) || null : null;
-
-        updateButton();
-      }
-
-      button.hidden = true;
-
-      if (hasTTS) {
-        speechSynthesis.addEventListener("voiceschanged", updateVoice);
-        updateVoice();
-      }
-
-      audio.addEventListener("canplay", () => {
-        mp3Ready = true;
-        updateButton();
-      });
-
-      audio.addEventListener("error", () => {
-        mp3Ready = false;
-        updateButton();
-      });
-
-      audio.preload = "auto";
-      audio.src = new URL(`mp3/${number}.mp3`, script.src).href;
-
-      button.addEventListener("click", async () => {
-        if (hasTTS) speechSynthesis.cancel();
-
-        if (mp3Ready) {
-          try {
-            audio.currentTime = 0;
-            await audio.play();
-            return;
-          } catch {
-            mp3Ready = false;
-            updateButton();
-          }
-        }
-
-        if (japaneseVoice) {
-          const speech = new SpeechSynthesisUtterance(entry["roman-ja"]);
-          speech.lang = "ja-JP";
-          speech.voice = japaneseVoice;
-          speechSynthesis.speak(speech);
-        }
-      });
     } catch (error) {
       root.querySelector(".card").textContent = "AEAD: " + error.message;
     }
