@@ -652,7 +652,10 @@
     "adjusted-expression-ja": "すべてのことにおいて、(取:と)り(組:く)み(始:はじ)めるための(足:あし)がかりが(重要:じゅうよう)です",
     "adjusted-expression-en": "In everything we do, finding a way to get started is important",
     "img-sub": "tokkakaridesuyosubetewa01.png",
-    "example-ja": "A「なんでそんなにうまくいくんですか？」 B「とっかかりですよ、すべては」",
+    "example-ja": "A「なんでそんなにうまくいくんですか？」 B「*とっかかりですよ*、すべては」",
+    "example-roman": "A: Nande sonna ni umaku ikun desu ka? B: *Tokkakari desu yo*, subete wa",
+    "kana-ja": "とっかかりですよ",
+    "distractors": ["きっかけですよ", "(積:つ)み(重:かさ)ねですよ"],
     "example-en": "A: How come things go so well for you? B: It's all about getting started",
     "notes-ja": "「とっかかり」は、単なる時間的な始まりではなく、何かに取り組み始めるための足がかりを指す口語的な表現です。例文のBは、自分の成功の理由を聞かれて、自分の能力について語るのではなく、物事に取り組む際の一般的な条件に成功の要因を求めています。このような場面では、謙遜の働きも生まれます。「たいしたことではありません」と自分の成し遂げたことの価値を低く評価するのとは異なり、その価値を否定することなく謙遜することができます。また、相手にも同じようにできる可能性を暗に示しています。語順にも注目してください。まず「とっかかりですよ」と述べ、そのあとに「すべては」を付け加えることで、個別の成功についての説明を物事一般に当てはまる認識へと広げています。",
     "notes-en": "'Tokkakari' is a colloquial expression referring not simply to the beginning of something in time, but to a foothold that enables one to start working on something. In the example, when asked about the reason for their success, B attributes it to a general condition for getting things done rather than to personal ability. In such a situation, the expression can also function as an expression of modesty. Unlike saying 'It's not a big deal', it allows speakers to be modest without diminishing the value of their achievements. It may also implicitly suggest that the other person could achieve similar results. Notice the word order: by first saying 'tokkakari desu yo' and then adding 'subete wa', the speaker extends an explanation of personal success into a more general observation about how things work."
