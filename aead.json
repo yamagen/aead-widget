@@ -583,7 +583,10 @@
     "adjusted-expression-ja": "これも(含:ふく)めて(進:すす)めましょう",
     "adjusted-expression-en": "Let's proceed with this one included as well",
     "img-sub": "icchaimashou01.png",
-    "example-ja": "A「これも(買:か)いますか？ ちょっと(予算:よさん)(オーバー:おーばー)ですけど」 B「これもいっちゃいましょう」",
+    "example-ja": "A「これも(買:か)いますか？ ちょっと(予算:よさん)(オーバー:おーばー)ですけど」 B「*これもいっちゃいましょう*」",
+    "example-roman": "A: Kore mo kaimasu ka? Chotto yosan oobaa desu kedo. B: *Kore mo icchaimashou*",
+    "kana-ja": "これもいっちゃいましょう",
+    "distractors": ["これはやめときましょう", "これは(後回:あとまわ)しにしましょう"],
     "example-en": "A: Shall we get this one too? We're going a little over budget, though. B: Let's go for this one too",
     "notes-ja": "「これもいっちゃいましょう」の「いく」は、物理的な移動を表しているわけではありません。買う、注文する、採用する、実行するなど、具体的な行為を言語化することなく使える表現です。「いっちゃう」は「いってしまう」の口語形です。例文のBは、予算を超えるという問題を認識しながらも、購入に踏み切ることを提案しています。単に「これも買いましょう」と言うのとは異なり、多少のためらいや制約があっても、それを乗り越えて実行に移すというニュアンスがあります。具体的な行為の内容よりも、実行に踏み切るという決断そのものに重点が置かれている表現です。",
     "notes-en": "The verb 'iku' in 'kore mo icchaimashou' does not refer to physical movement. It can be used without explicitly naming the action involved, such as buying, ordering, adopting, or carrying something out. 'Icchau' is a colloquial contraction of 'itte shimau'. In the example, B suggests going ahead with the purchase despite the budget concern raised by A. Unlike simply saying 'Let's buy this one too', the expression conveys a sense of overcoming hesitation or accepting a constraint and proceeding anyway. The emphasis is on the decision to proceed rather than on the specific nature of the action."
