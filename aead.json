@@ -655,7 +655,10 @@
     "adjusted-expression-ja": "ぜひ、ご(協力:きょうりょく)をお(願:ねが)いします",
     "adjusted-expression-en": "I would greatly appreciate your cooperation.",
     "img-sub": "chikarawokashite01.png",
-    "example-ja": "A「ぜひ、(力:ちから)を(貸:か)してください」",
+    "example-ja": "A「ぜひ、*(力:ちから)を(貸:か)してください*」",
+    "example-roman": "A: Zehi, *chikara o kashite kudasai*",
+    "kana-ja": "ちからをかしてください",
+    "distractors": ["(力:ちから)を(抜:ぬ)いてください", "(力:ちから)を(入:い)れてください"],
     "example-en": "A: I need your help.",
     "notes-ja": "「力を貸してください」は、自分だけでは難しいことを実現するために、相手の協力を求めるときに使います。ここでの「力」は、身体的な力だけではなく、知識、経験、技術、人とのつながりなど、相手が持っているさまざまな能力や手段を含みます。「手伝ってください」は具体的な作業を頼むときにもよく使われますが、「力を貸してください」は、相手が持っている力を頼りにして、その人の協力を求める表現です。面白いのは、何をしてもらうかがまだ具体的に決まっていなくても使えることです。まず協力を求め、そのあとで何ができるかを一緒に考えることもできます。「力」と「貸す」はどちらも基本的な語ですが、この組み合わせは個々の語の意味を知っているだけではなかなか使えるようになりません。「力を貸す」というまとまりで覚えておくとよいでしょう。",
     "notes-en": "\"Chikara o kashite kudasai\" is used to seek someone's cooperation in accomplishing something that would be difficult to achieve alone. Here, \"chikara\" is not limited to physical strength. It can include knowledge, experience, skills, personal connections, and other resources that the person possesses. While \"tetsudatte kudasai\" (please help me) is often used to request assistance with a specific task, \"chikara o kashite kudasai\" appeals to the person's abilities and seeks their cooperation. An interesting feature is that the speaker does not necessarily have to specify what the other person is expected to do. Cooperation can be sought first, and the details of what can be done can be worked out together afterward. Although both \"chikara\" and \"kasu\" are basic words, knowing their individual meanings does not necessarily enable learners to produce this expression naturally. It is useful to learn \"chikara o kasu\" as a unit."
