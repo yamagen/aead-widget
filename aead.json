@@ -1207,7 +1207,10 @@
     "adjusted-expression-ja": "それほどの(労力:ろうりょく)をかける(必要:ひつよう)があるのでしょうか。",
     "adjusted-expression-en": "Is it really necessary to go to such lengths?",
     "img-sub": "sokomadeshite01.png",
-    "example-ja": "A「この(店:みせ)、(朝:あさ)5(時:じ)から(並:なら)ばないと(買:か)えないんだって」 B「えっ、そこまでして？」 A「うん、(一度:いちど)(食:た)べてみたいんだよね」",
+    "example-ja": "A「この(店:みせ)、(朝:あさ)5(時:じ)から(並:なら)ばないと(買:か)えないんだって」 B「えっ、*そこまでして*？」 A「うん、(一度:いちど)(食:た)べてみたいんだよね」",
+    "example-roman": "A: Kono mise, asa goji kara narabanai to kaenain datte. B: E, *soko made shite*? A: Un, ichido tabete mitain da yo ne",
+    "kana-ja": "そこまでして",
+    "distractors": ["そこまでしても", "そこまでしないと"],
     "example-en": "A: Apparently, you have to line up outside this shop from five in the morning to get anything. B: Really? You'd go that far? A: Yeah, I'd like to try it at least once.",
     "notes-ja": "おいしいと評判のパンでも、朝5時から並んで買うと聞いたら、思わず「そこまでして？」と言いたくなることがありますよね。「そこ」は、相手が直前に話した行動や労力を指しています。何をするのかを繰り返さなくても、この短い表現だけで、驚きや、そこまでの労力をかける価値があるのかという疑問を伝えることができます。",
     "notes-en": "Even if a bakery is famous for its delicious bread, hearing that someone is willing to line up from five in the morning might make you instinctively ask, 'You'd go that far?' Soko refers to the action or effort just mentioned by the other speaker. Without repeating what the person intends to do, this short expression conveys surprise and questions whether the reward is worth the effort."

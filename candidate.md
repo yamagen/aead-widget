@@ -8,6 +8,7 @@ AEAD is a project that introduces one Japanese expression every day. By learning
 
 ## List of Expressions
 
+- ...にすぎない - "Nothing more than..."; a common expression to indicate that something is only a certain thing and nothing more, often used to downplay or minimize the significance of something.
 - なんでもありですよ - "Anything goes"; a common expression to indicate that there are no restrictions or limitations, often used to describe a situation where anything is acceptable or allowed.
 - 目の色を変えて、 - "With eyes changing color"; a common expression to indicate that someone is very excited or passionate about something, often used to describe someone who is intensely focused or enthusiastic.
 - 見てないと、いろいろやってくれる。 - "If you don't watch, they'll do all sorts of things."; a common expression to indicate that someone will take advantage of a situation if not monitored, often used in the context of children or pets.
